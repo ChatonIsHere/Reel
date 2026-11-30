@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/badge-256.png" width="128" alt=""></p>
+
 # Reel
 
 Film and photograph A Township Tale from cameras of your own: placed where you stand, circling you, following
