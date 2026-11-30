@@ -262,9 +262,52 @@ internal static class Recorder
         _camera.fieldOfView = fov > 1f ? fov : 55f;
     }
 
+    // The game draws its own player's head and hat as shadow only, so they don't block the view. The camera shows them
+    // while it renders (the body is already drawn by a copy the game keeps for other cameras, so it's left alone).
+    private static readonly System.Collections.Generic.List<Renderer> Hidden = new();
+    private static PlayerController _hiddenOf;
+    private static int _hmdLayer = -2;
+
+    private static void ShowSelf(bool show)
+    {
+        var pc = PlayerController.Current;
+        if (pc == null) return;
+        if (_hmdLayer == -2) _hmdLayer = LayerMask.NameToLayer("HiddenFromPlayerHMD");
+        if (show)
+        {
+            if (_hiddenOf != pc)
+            {
+                _hiddenOf = pc;
+                Hidden.Clear();
+            }
+            if (Hidden.Count == 0)
+                foreach (var r in pc.GetComponentsInChildren<Renderer>(true))
+                    if (r.shadowCastingMode == UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly && !HasCopy(r)) Hidden.Add(r);
+            foreach (var r in Hidden) if (r != null) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+        }
+        else
+            foreach (var r in Hidden) if (r != null) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
+    }
+
+    private static bool HasCopy(Renderer r)
+    {
+        foreach (Transform child in r.transform)
+            if (child.gameObject.layer == _hmdLayer) return true;
+        return false;
+    }
+
     private static Texture2D Render()
     {
-        _camera.Render();
+        bool self = Recording ? _take.Shot.Kind != (uint)ShotKind.Eye : true;
+        if (self) ShowSelf(true);
+        try
+        {
+            _camera.Render();
+        }
+        finally
+        {
+            if (self) ShowSelf(false);
+        }
         var previous = RenderTexture.active;
         RenderTexture.active = _target;
         _read.ReadPixels(new Rect(0, 0, _target.width, _target.height), 0, 0);
