@@ -11,7 +11,6 @@ shot list from the console and have a player's game, or a bot's, film it unatten
 
 | Dependency | Where | | What for |
 | --- | --- | --- | --- |
-| [MelonLoader](https://github.com/LavaGang/MelonLoader) 0.7 | client (and server for the commands) | required | loading the mod |
 | [TabletUILib](https://github.com/SmoothieBrain/TabletUILib) | client | optional | the tablet app |
 | [ffmpeg](https://ffmpeg.org/download.html) | client | optional | making MP4s, cards and compiled videos (without it, recordings stay as frames) |
 
