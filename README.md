@@ -7,6 +7,14 @@ PNGs, in `UserData/Reel`. Your own screen is never touched: each camera renders 
 It's made for showing off mods (effects, builds, trailers) and for filming with bots: a server can set up a whole
 shot list from the console and have a player's game, or a bot's, film it unattended.
 
+## Dependencies
+
+| Dependency | Where | | What for |
+| --- | --- | --- | --- |
+| [MelonLoader](https://github.com/LavaGang/MelonLoader) 0.7 | client (and server for the commands) | required | loading the mod |
+| [TabletUILib](https://github.com/SmoothieBrain/TabletUILib) | client | optional | the tablet app |
+| [ffmpeg](https://ffmpeg.org/download.html) | client | optional | making MP4s, cards and compiled videos (without it, recordings stay as frames) |
+
 ## Who installs what
 
 - **Client** (`Reel.Client.dll`): needed by whoever films. Other players don't need it.
