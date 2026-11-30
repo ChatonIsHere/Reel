@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The server build: console commands that tell players' Reel clients what to film. It films nothing itself. -->
+  <PropertyGroup>
+    <AssemblyName>Reel.Server</AssemblyName>
+    <DefineConstants>$(DefineConstants);SERVER</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src\Server\**\*.cs" />
+  </ItemGroup>
+
+</Project>

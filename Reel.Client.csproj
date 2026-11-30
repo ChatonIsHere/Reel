@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The client build: cameras, recording to frames and MP4, screenshots, and the tablet app. -->
+  <PropertyGroup>
+    <AssemblyName>Reel.Client</AssemblyName>
+    <DefineConstants>$(DefineConstants);CLIENT</DefineConstants>
+    <GameDir Condition="'$(ClientGameDir)' != ''">$(ClientGameDir)</GameDir>
+    <Managed>$(GameDir)\A Township Tale_Data\Managed\</Managed>
+    <MelonLoaderDir>$(GameDir)\MelonLoader\net35\</MelonLoaderDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src\Client\**\*.cs" />
+    <!-- Optional at run time (the tablet app). Put TabletUILib-PC.dll from its releases in lib/ as TabletUILib.dll. -->
+    <Reference Include="TabletUILib" HintPath="lib\TabletUILib.dll" Private="false" />
+  </ItemGroup>
+
+</Project>

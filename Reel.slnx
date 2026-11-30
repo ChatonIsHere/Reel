@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Reel.Client.csproj" />
+  <Project Path="Reel.Server.csproj" />
+</Solution>

@@ -1,0 +1,6 @@
+bin/
+obj/
+.vs/
+*.user
+Local.props
+lib/TabletUILib.dll
