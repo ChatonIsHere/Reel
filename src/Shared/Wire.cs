@@ -18,8 +18,11 @@ internal enum ShotKind : uint
     Caption = 5, // Text along the bottom of the take being filmed, for Seconds from now
     Card = 6,    // a title card (Text, and Sub under it) for Seconds, added to the session
     Compile = 7, // join the session's takes and cards into one video, with an intro card (Text, Sub)
+    Admin = 8,   // whether this player is an admin here (Seconds 1 or 0): only admins can turn instant replay on
+    Clip = 9,    // save the instant replay's last seconds
     // Client to server.
     Note = 10,   // a line for the server log (recording started, video saved, couldn't)
+    ReplayState = 11, // instant replay is now on (Seconds 1) or off (0) on this player's game
 }
 
 internal struct Shot
@@ -34,7 +37,7 @@ internal struct Shot
 }
 
 // Messages on each player's own Player entity. 107 isn't used by the game on Player (Mjolnir has 104, Heimdall 105,
-// Runeworks 106). Clients only send Notes, about themselves.
+// Runeworks 106). Clients only send Notes and their replay state, about themselves.
 internal static class Wire
 {
     public const EntityMessageType Type = (EntityMessageType)107;
@@ -88,8 +91,8 @@ internal static class Wire
         if (!stream.IsReading) return;
         if (NetworkSceneManager.IsServer)
         {
-            // Only Notes, only from the player whose entity it is.
-            if (m.Kind != (uint)ShotKind.Note || !ReferenceEquals(sender, owner))
+            // Only Notes and replay states, only from the player whose entity it is.
+            if (m.Kind is not ((uint)ShotKind.Note or (uint)ShotKind.ReplayState) || !ReferenceEquals(sender, owner))
             {
                 StreamAuthorityHelper.LogUnauthorizedMessage(sender);
                 return;
@@ -98,7 +101,7 @@ internal static class Wire
             if (from != null) Core.Guard("reel note", () => from(owner, m));
             return;
         }
-        if (m.Kind == (uint)ShotKind.Note) return;
+        if (m.Kind is (uint)ShotKind.Note or (uint)ShotKind.ReplayState) return;
         var received = Received;
         if (received != null) Core.Guard("reel receive", () => received(m));
     }

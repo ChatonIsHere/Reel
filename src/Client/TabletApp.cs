@@ -4,13 +4,14 @@ using UnityEngine;
 namespace Reel;
 
 // The tablet app (TabletUILib, optional): record or photograph your own view, place a camera where you stand and
-// film from it, or have a camera circle you.
+// film from it, or have a camera circle you. Admins also get instant replay.
 internal static class TabletApp
 {
     private static Vector3? _placedAt;
     private static Vector3 _placedLook;
 
-    public static void Add() => TabletUI.AddApp("Reel", "REEL", Home);
+    // A bubble of its own on the tablet, with the mod's icon (the text shows if the picture can't).
+    public static void Add() => TabletUI.Wheel.App("Reel", "REEL", Home).Image("Reel.Tablet.png", "Reel");
 
     private static Page Home()
     {
@@ -37,6 +38,11 @@ internal static class TabletApp
             if (body?.Entity != null)
                 Recorder.Start(new Shot { Kind = (uint)ShotKind.Follow, Name = "orbit", Fov = 55f, Target = body.Entity.Identifier, Distance = 3f, Height = 1.7f, Orbit = 30f });
         }));
+        if (Replay.Admin)
+        {
+            page.Toggle("Instant replay", ReelConfig.Replay);
+            if (Replay.On) page.Button($"Save last {ReelConfig.ReplaySeconds.Value:F0} s", "of your view, as a video", () => Act(Replay.Save));
+        }
         if (Recorder.SessionCount > 0)
             page.Button("Make one video", $"from this session's {Recorder.SessionCount} take(s)", () => Act(() => Recorder.Compile("reel", "", "")));
         return page

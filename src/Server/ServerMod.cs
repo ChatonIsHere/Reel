@@ -25,10 +25,20 @@ public class ServerMod : MelonMod
             LoggerInstance.Warning("This is Reel's server build, in a client: it does nothing here. Install Reel.Client.");
             return;
         }
+        Admins.Init();
         Wire.Start();
-        Wire.FromClient += (player, m) => LoggerInstance.Msg($"{player.UserInfo?.Username}: {m.Text}");
+        Wire.FromClient += (player, m) =>
+        {
+            if (m.Kind == (uint)ShotKind.ReplayState) Admins.SetReplay(player, m.Seconds > 0f);
+            else LoggerInstance.Msg($"{player.UserInfo?.Username}: {m.Text}");
+        };
         CommandService.CommandCollection.Collect(Assembly.GetExecutingAssembly());
         LoggerInstance.Msg($"Reel {Core.Version} (server).");
+    }
+
+    public override void OnUpdate()
+    {
+        if (IsServer) Core.Guard("reel admins", Admins.Tick);
     }
 }
 
@@ -99,6 +109,15 @@ public static class Commands
     {
         Send(player, new Shot { Kind = (uint)ShotKind.Stop });
         return $"Stopped {player.UserInfo.Username}'s recording.";
+    }
+
+    [ServerOnly]
+    [Command("clip", "Save a player's instant replay (the last seconds of their view) as a video on their game. An admin turns replay on in Reel's tablet app.")]
+    private static string Clip(Player player)
+    {
+        if (!Admins.IsOn(player)) return $"Instant replay is off on {player.UserInfo.Username}'s game (an admin turns it on in Reel's tablet app).";
+        Wire.SendTo(player, new Shot { Kind = (uint)ShotKind.Clip });
+        return $"Saving {player.UserInfo.Username}'s instant replay.";
     }
 
     [ServerOnly]

@@ -11,9 +11,9 @@ internal static class ReelConfig
 {
     public static MelonPreferences_Entry<string> Folder, Ffmpeg, Font, Watermark, CardColour, Accent, Outro;
     public static MelonPreferences_Entry<Audio.Mode> Sound;
-    public static MelonPreferences_Entry<int> Width, Height, Quality;
-    public static MelonPreferences_Entry<float> Fps, Seconds, Fade;
-    public static MelonPreferences_Entry<bool> KeepFrames;
+    public static MelonPreferences_Entry<int> Width, Height, Quality, ReplayWidth;
+    public static MelonPreferences_Entry<float> Fps, Seconds, Fade, ReplaySeconds, ReplayFps;
+    public static MelonPreferences_Entry<bool> KeepFrames, Replay;
 
     public static void Init()
     {
@@ -34,6 +34,10 @@ internal static class ReelConfig
         Accent = c.CreateEntry("Accent", "#F0B060", "Accent colour", "Colour of titles on cards.");
         Outro = c.CreateEntry("Outro", "", "Outro", "Text for a closing card on compiled videos (a link, say); empty for none.");
         Fade = c.CreateEntry("Fade", 0.3f, "Fade", "Seconds each take fades in and out.");
+        Replay = c.CreateEntry("Replay", false, "Instant replay", "Keep the last seconds of your view in memory, to save when asked (admins only).");
+        ReplaySeconds = c.CreateEntry("ReplaySeconds", 30f, "Replay seconds", "How much instant replay keeps.");
+        ReplayFps = c.CreateEntry("ReplayFps", 15f, "Replay frames a second", "Frames a second instant replay keeps (5-30).");
+        ReplayWidth = c.CreateEntry("ReplayWidth", 960, "Replay width", "Instant replay's picture width in pixels (16:9).");
     }
 
     public static string Root

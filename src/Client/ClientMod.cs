@@ -38,6 +38,7 @@ public class ClientMod : MelonMod
     {
         if (IsServer) return;
         Core.Guard("reel", Recorder.Tick);
+        Core.Guard("reel replay", Replay.Tick);
     }
 
     public override void OnApplicationQuit()

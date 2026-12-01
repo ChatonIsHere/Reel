@@ -53,6 +53,8 @@ internal static class Recorder
             case ShotKind.Caption: Caption(shot.Text, shot.Seconds); break;
             case ShotKind.Card: Card(shot.Name, shot.Text, shot.Sub, shot.Seconds); break;
             case ShotKind.Compile: Compile(shot.Name, shot.Text, shot.Sub); break;
+            case ShotKind.Admin: Replay.SetAdmin(shot.Seconds > 0f); break;
+            case ShotKind.Clip: Replay.Save(); break;
             default: Start(shot); break;
         }
     }
@@ -316,7 +318,7 @@ internal static class Recorder
     }
 
     // Writing and encoding happen in order on one background thread, so the game never waits on the disk.
-    private static void Queue(Action work)
+    internal static void Queue(Action work)
     {
         if (_writer == null)
         {

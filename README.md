@@ -19,7 +19,7 @@ shot list from the console and have a player's game, or a bot's, film it unatten
 ## Who installs what
 
 - **Client** (`Reel.Client.dll`): needed by whoever films. Other players don't need it.
-- **Server** (`Reel.Server.dll`): only for the console commands below. Filming from the tablet works without it.
+- **Server** (`Reel.Server.dll`): for the console commands below, and instant replay (it says who is an admin). Filming from the tablet works without it.
 
 TabletUILib is optional and adds the tablet app.
 
@@ -31,6 +31,17 @@ TabletUILib is optional and adds the tablet app.
 - **Circle me**: a camera going round you.
 - **Stop**: ends a recording early and makes the video.
 - Sliders for the length and the frame rate.
+- **Instant replay** (admins only): when it's on, Reel keeps the last 30 seconds of your view in memory, and
+  **Save last 30 s** turns them into a video. Nothing is kept until an admin turns it on.
+
+## Instant replay
+
+Off by default, and only players with one of the server's `Roles` (owner and moderator by default) see the switch;
+the server tells each game whether its player is one. While it's on, Reel draws your view a second time at a small
+size (960 by 540, 15 frames a second), keeps the frames as JPEGs in memory and drops anything older than 30 seconds.
+Saving writes them out and makes an MP4 like any other recording, labelled "Replay". It has no sound, and drawing the
+extra view costs some frame rate while it's on. `reel clip <player>` saves it from the server (Heimdall can run
+that when asked).
 
 ## Console commands (server)
 
@@ -44,6 +55,7 @@ TabletUILib is optional and adds the tablet app.
 | `reel card <player> "<title>" ["<line under it>"] [seconds]` | A title card, added to the session between takes. |
 | `reel compile <player> <name> ["<title>"] ["<line under it>"]` | Joins the session (every take and card since the last compile) into one video, with an intro card, and starts a new session. |
 | `reel stop <player>` | Ends that player's recording now. |
+| `reel clip <player>` | Saves that player's instant replay as a video on their game (if they have it on). |
 | `reel where <player>` | Where a player's feet and head are and which way they look, for placing cameras. |
 
 The filming player only needs to be near enough for the scene to be loaded on their game. What each client
@@ -88,6 +100,10 @@ In `UserData/MelonPreferences.cfg` under `[Reel]`, or on the tablet:
 | `CardColour`, `Accent` | `#2a1c12`, `#F0B060` | Card background, and the colour of card titles. |
 | `Outro` | (empty) | Text for a closing card on compiled videos. |
 | `Fade` | 0.3 | Seconds each take fades in and out. |
+| `Replay` | false | Instant replay on (only takes effect for admins). |
+| `ReplaySeconds`, `ReplayFps`, `ReplayWidth` | 30, 15, 960 | How much instant replay keeps, how often, and how wide (16:9). |
+
+On the server, under `[Reel]`: `Roles` (`owner, moderator`), the roles in users.json that may turn on instant replay.
 
 Frames are saved and the MP4 is made on a background thread, so the game doesn't wait on the disk. Rendering a
 camera still costs a frame's worth of drawing each time it films, so expect a lower frame rate while recording.
