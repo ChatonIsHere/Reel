@@ -37,6 +37,7 @@ public class ClientMod : MelonMod
     public override void OnLateUpdate()
     {
         if (IsServer) return;
+        Core.Guard("reel bodies", () => Avatars.Tick(Recorder.Recording || Replay.On));
         Core.Guard("reel", Recorder.Tick);
         Core.Guard("reel replay", Replay.Tick);
     }
