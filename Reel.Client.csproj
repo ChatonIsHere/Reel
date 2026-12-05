@@ -17,6 +17,8 @@
   <ItemGroup>
     <!-- The tablet bubble's picture (TabletUILib 1.2.0 reads it from this assembly). -->
     <EmbeddedResource Include="assets\icon-128.png" LogicalName="Reel.Tablet.png" />
+    <!-- The Dox Box bubble's golden swirl, shared by all Dox Box mods (DoxBox.cs). -->
+    <EmbeddedResource Include="assets\doxbox-128.png" LogicalName="Reel.DoxBox.png" />
   </ItemGroup>
 
 </Project>

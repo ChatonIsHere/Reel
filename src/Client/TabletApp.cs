@@ -10,8 +10,8 @@ internal static class TabletApp
     private static Vector3? _placedAt;
     private static Vector3 _placedLook;
 
-    // A bubble of its own on the tablet, with the mod's icon (the text shows if the picture can't).
-    public static void Add() => TabletUI.Wheel.App("Reel", "REEL", Home).Image("Reel.Tablet.png", "Reel");
+    // In the Dox Box bubble, with the mod's icon (the text shows if the picture can't).
+    public static void Add() => DoxBox.Bubble().App("Reel", "REEL", Home).Image("Reel.Tablet.png", "Reel");
 
     private static Page Home()
     {
